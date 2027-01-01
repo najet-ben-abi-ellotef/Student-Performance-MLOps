@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/MSI/Student-Performance-MLOps/mlruns/1/models/m-c2c6db0eeaea41d9b0440d6919fedd38/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.12.6
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.10.0
+    skops_trusted_types: null
+mlflow_version: 3.19.0
+model_id: m-c2c6db0eeaea41d9b0440d6919fedd38
+model_size_bytes: 250460
+model_uuid: m-c2c6db0eeaea41d9b0440d6919fedd38
+prompts: null
+run_id: 18b28ee24872450d89830514055610ee
+utc_time_created: '2026-12-26 19:50:56.050732'

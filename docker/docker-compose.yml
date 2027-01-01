@@ -1,0 +1,16 @@
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+
+    container_name: student-performance-api
+
+    ports:
+      - "8003:8000"
+
+    environment:
+      DOCKER_ENV: "true"
+
+    restart: unless-stopped

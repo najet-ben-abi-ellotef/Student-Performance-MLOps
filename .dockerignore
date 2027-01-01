@@ -1,0 +1,19 @@
+Student-Performance-MLOps/
+│
+├── .dockerignore    ← ICI
+├── .gitignore
+├── README.md
+├── requirements.txt
+├── mlflow.db
+│
+├── api/
+├── data/
+├── docker/
+│   ├── Dockerfile
+│   └── docker-compose.yml
+│
+├── models/
+│   └── champion/
+│
+├── tests/
+└── training/
