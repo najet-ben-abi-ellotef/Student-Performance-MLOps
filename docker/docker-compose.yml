@@ -1,3 +1,4 @@
+
 services:
   api:
     build:
@@ -7,7 +8,7 @@ services:
     container_name: student-performance-api
 
     ports:
-      - "8000:8000"
+      - "8003:8000"
 
     volumes:
       - ../mlflow.db:/app/mlflow.db
@@ -17,5 +18,5 @@ services:
       MLFLOW_TRACKING_URI: sqlite:////app/mlflow.db
       MLFLOW_ARTIFACT_ROOT: /app/mlruns
       DOCKER_ENV: "true"
-      
+
     restart: unless-stopped
