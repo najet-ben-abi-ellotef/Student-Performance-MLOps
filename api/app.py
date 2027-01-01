@@ -1,3 +1,4 @@
+
 from pathlib import Path
 import os
 import re
@@ -26,6 +27,14 @@ mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
 MODEL_NAME = "StudentPerformanceChampion"
 MODEL_ALIAS = "champion"
 
+# Modèle champion exporté depuis MLflow
+EXPORTED_MODEL_PATH = Path(
+    os.getenv(
+        "MODEL_PATH",
+        str(BASE_DIR / "models" / "champion")
+    )
+)
+
 IS_DOCKER = os.getenv("DOCKER_ENV", "false").lower() == "true"
 DOCKER_ARTIFACT_ROOT = Path("/app/mlruns")
 
@@ -37,20 +46,39 @@ app = FastAPI(
 
 
 # ==================================================
-# 2. RESOLUTION DU CHEMIN DES ARTEFACTS
+# 2. RESOLUTION DU MODELE
 # ==================================================
 
 def resolve_model_uri():
 
-    client = mlflow.MlflowClient()
+    # PRIORITE 1 : modèle champion exporté
+    if EXPORTED_MODEL_PATH.is_dir():
 
-    # Récupérer automatiquement la version champion
+        mlmodel_file = EXPORTED_MODEL_PATH / "MLmodel"
+        model_file = EXPORTED_MODEL_PATH / "model.skops"
+
+        if not mlmodel_file.exists() or not model_file.exists():
+            raise FileNotFoundError(
+                f"Le modèle exporté est incomplet : {EXPORTED_MODEL_PATH}"
+            )
+
+        print(
+            f"Chargement du modèle champion exporté : "
+            f"{EXPORTED_MODEL_PATH}"
+        )
+
+        return str(EXPORTED_MODEL_PATH)
+
+    # PRIORITE 2 : registre MLflow existant
+    client = mlflow.MlflowClient(
+        tracking_uri=MLFLOW_TRACKING_URI
+    )
+
     model_version = client.get_model_version_by_alias(
         MODEL_NAME,
         MODEL_ALIAS
     )
 
-    # Récupérer le modèle MLflow associé à cette version
     logged_model = client.get_logged_model(
         model_version.source.split("/")[-1]
     )
@@ -58,7 +86,7 @@ def resolve_model_uri():
     artifact_location = logged_model.artifact_location
 
     if IS_DOCKER:
-        # Convertir les anciens chemins Windows vers le volume Docker
+
         match = re.search(
             r"mlruns[/\\](.*)$",
             artifact_location,
@@ -67,11 +95,11 @@ def resolve_model_uri():
 
         if not match:
             raise RuntimeError(
-                f"Impossible de résoudre le chemin MLflow : {artifact_location}"
+                f"Impossible de résoudre le chemin MLflow : "
+                f"{artifact_location}"
             )
 
         relative_path = match.group(1).replace("\\", "/")
-
         artifact_path = DOCKER_ARTIFACT_ROOT / relative_path
 
         if not artifact_path.exists():
@@ -79,7 +107,7 @@ def resolve_model_uri():
                 f"Artefact MLflow introuvable : {artifact_path}"
             )
 
-        return artifact_path.as_uri()
+        return str(artifact_path)
 
     return f"models:/{MODEL_NAME}@{MODEL_ALIAS}"
 
