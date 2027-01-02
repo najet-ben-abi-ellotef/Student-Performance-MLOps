@@ -1,13 +1,14 @@
-
 .venv/
+.venv-jenkins/
 __pycache__/
 *.pyc
+*.pyo
 .ipynb_checkpoints/
+.pytest_cache/
+rapport.xml
 mlruns/
 mlflow.db
 .env
-.pytest_cache/
-*.pyo
 # Sauvegardes locales MLflow
 mlflow_backup_before_docker.db
 mlruns_backup_before_docker/

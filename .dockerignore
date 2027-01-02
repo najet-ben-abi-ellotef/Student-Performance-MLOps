@@ -1,19 +1,10 @@
-Student-Performance-MLOps/
-│
-├── .dockerignore    ← ICI
-├── .gitignore
-├── README.md
-├── requirements.txt
-├── mlflow.db
-│
-├── api/
-├── data/
-├── docker/
-│   ├── Dockerfile
-│   └── docker-compose.yml
-│
-├── models/
-│   └── champion/
-│
-├── tests/
-└── training/
+.git
+.venv
+.venv-jenkins
+**/__pycache__
+.pytest_cache
+mlruns
+mlruns_backup_before_docker
+*.db
+.env
+rapport.xml
